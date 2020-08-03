@@ -1,4 +1,4 @@
-Here a list of screenshots. These are all tables created in Visual Pinball, imported into Unity. It shows the evolution of the engine, and what we can achieve in terms of visuals. Currently these are all shots of 1:1 imports without further tweaks.
+Here a list of screenshots. These are all tables created in Visual Pinball, imported into Unity. It shows the evolution of the engine, and what we can achieve in terms of visuals.
 
 ## Monster Bash by Tom Tower and Ninuzzu
 
