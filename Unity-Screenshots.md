@@ -29,6 +29,11 @@ High Definition Render Pipeline
 ![](https://cdn.discordapp.com/attachments/677640424323547137/739876735423610923/pb1.jpg)
 ![](https://cdn.discordapp.com/attachments/677640424323547137/739877103951937672/pb2.jpg)
 
+Oct 25, 2020, HDRP+DXR
+
+![](https://cdn.discordapp.com/attachments/677640424323547137/769930126594277396/tjpt3.jpg)
+![](https://cdn.discordapp.com/attachments/677640424323547137/769930147922182165/tj2.jpg)
+
 ## Flash Gordon by rothbauerw
 
 Oct 12, 2020, HDRP+DXR
