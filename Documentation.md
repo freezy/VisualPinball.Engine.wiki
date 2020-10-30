@@ -40,4 +40,4 @@ Once you're happy with your new content, commit and push your changes, and creat
 2. Commit your changes: `git commit -m "Some description of what you've done"`
 3. Push your changes: `git push`
 
-Go to github.com and create a [pull request](https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request).
+Go to github.com and create a [pull request](https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request). Once reviewed and merged, your new content will be published.
