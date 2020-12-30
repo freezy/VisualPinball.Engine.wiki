@@ -1,0 +1,47 @@
+VPE uses Unity's [Package Manager](https://docs.unity3d.com/Packages/com.unity.package-manager-ui@2.1/manual/index.html) to fetch its code. For users that's great because they get updates without having to deal with git, and the actual project to work with is very small because the heavy dependencies get pulled in by UPM. We use [our own scoped registry](https://registry.visualpinball.org/). Packages get published automatically when something gets merged or pushed to `master`.
+
+However, packages are immutable in Unity, meaning code can't be updated and thus they are not suitable for local development. For that, you need to clone each package locally and manually add them to the project.
+
+## Repositories
+
+VPE consists of multiple repositories. We have split them because of two reasons:
+
+1. We want to have code separate from the rather heavy assets (textures, models, etc)
+2. URP and HDRP aren't compatible and cannot live together in the same project (and we support both).
+
+Here an overview of VPE's repositories:
+
+![image](https://user-images.githubusercontent.com/70426/103380376-03694c80-4ae9-11eb-9dd0-aa3792c78b55.png)
+
+## Order of Setup
+
+When using the HDRP or URP project, the scoped registry is already set up and Unity will pull in dependencies in from that. So the first step is to remove it. For that, go to project settings, and remove the *Visual Pinball Engine* registry under *Package Manager*. 
+
+The second step is to clone all the repos:
+
+```bash
+git clone git@github.com:VisualPinball/VisualPinball.Unity.AssetLibrary.git
+git clone git@github.com:VisualPinball/VisualPinball.Unity.AssetLibrary.Hdrp.git
+git clone git@github.com:freezy/VisualPinball.Engine.git
+git clone git@github.com:VisualPinball/VisualPinball.Unity.Hdrp.git
+git clone git@github.com:VisualPinball/VisualPinball.Unity.Urp.git
+```
+
+### HDRP
+
+In your Unity project, add the repositories as *package from disk* in the following order:
+
+1. [VisualPinball.Unity.AssetLibrary](https://github.com/VisualPinball/VisualPinball.Unity.AssetLibrary)
+2. [VisualPinball.Unity.AssetLibrary.Hdrp](https://github.com/VisualPinball/VisualPinball.Unity.AssetLibrary.Hdrp)
+3. [VisualPinball.Engine](https://github.com/freezy/VisualPinball.Engine)
+4. [VisualPinball.Unity.Hdrp](https://github.com/VisualPinball/VisualPinball.Unity.Hdrp)
+
+### URP
+
+When working with URP, use these repositories in this order:
+
+1. [VisualPinball.Unity.AssetLibrary](https://github.com/VisualPinball/VisualPinball.Unity.AssetLibrary)
+2. [VisualPinball.Engine](https://github.com/freezy/VisualPinball.Engine)
+3. [VisualPinball.Unity.Urp](https://github.com/VisualPinball/VisualPinball.Unity.Urp)
+
+*VisualPinball.Unity.AssetLibrary.Urp does not exist yet, but it will be added here when it does.*
