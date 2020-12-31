@@ -45,3 +45,22 @@ When working with URP, use these repositories in this order:
 3. [VisualPinball.Unity.Urp](https://github.com/VisualPinball/VisualPinball.Unity.Urp)
 
 *VisualPinball.Unity.AssetLibrary.Urp does not exist yet, but it will be added here when it does.*
+
+## Releasing
+
+One advantage of UPM is that it makes it easy for users to upgrade:
+
+<img width="870" src="https://user-images.githubusercontent.com/70426/103411324-a82e6d00-4b6f-11eb-8be9-e24ca66a58fd.png">
+
+In order for that to work, we use GitHub actions to increase the package version on each merge to master, publish the package to our registry and update the dependents. For example, if you commit to `vpe.assets`, GitHub will:
+
+- Increase the version of `vpe.assets` and publish a new package to our package registry
+- Update `vpe.assets.hdrp`, `vpe.assets.urp` and `main` to use the new version
+- Since they got updated, the three repos in the last step will also increase their version and publish themselves
+- The will also update their dependents, e.g. `vpe.assts.hdrp` will update `vpe.hdrp`, which then will bump its version and publish itself, too.
+
+Summary: Committing to master on any repo will automatically release itself and its dependents. So avoid committing to master directly and use PRs!
+
+## Cross-Repo Features
+
+Sometimes you'll be working on features that span over multiple repositories. We recommend branching each repository to the same branch name so it's clear which branches belong together when testing the feature.
