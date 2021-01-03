@@ -15,7 +15,7 @@ Here an overview of VPE's repositories:
 
 ## Order of Setup
 
-When using the HDRP or URP project, the scoped registry is already set up and Unity will pull in dependencies in from that. So the first step is to remove it. For that, go to project settings, and remove the *Visual Pinball Engine* registry under *Package Manager*. 
+When using the HDRP or URP project, the scoped registry is already set up and Unity will pull in dependencies in from that. So the first step is to remove it. For that, go to project settings, and remove the *Visual Pinball Engine* registry under *Package Manager*. Then, remove the VPE packages. The most-parent package is *Visual Pinball Engine (HDRP)*, so removing that should remove the others as well.
 
 The second step is to clone all the repos:
 
