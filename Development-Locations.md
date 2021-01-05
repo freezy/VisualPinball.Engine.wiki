@@ -1,8 +1,6 @@
-We have a bunch of repositories now, and it's not always obvious where to put what. This should give a quick overview.
+We have a bunch of repositories now, and it's not always obvious where to put what. This should give a quick overview. Here again the dependency graph of the repos:
 
-Here again the dependency graph of the repos:
-
-![VPE Dependencies](https://cdn.discordapp.com/attachments/768002946109276190/796056109504659456/unknown.png)
+![image](https://user-images.githubusercontent.com/70426/103697881-d3b2bc80-4fa0-11eb-9fd2-cbef9c49a9d7.png)
 
 ## [Main Project](https://github.com/freezy/VisualPinball.Engine)
 
@@ -26,15 +24,13 @@ More specifically, that is:
 
 ## [Asset Library](https://github.com/VisualPinball/VisualPinball.Unity.AssetLibrary)
 
-In `vpe.assets`, we keep the heavy assets using git LFS. Most of the assets are render pipeline-agnostic. However there might be assets like mask maps which are HDRP-specific. These should be marked as such by keeping them in an `HDRP` folder.
+In `vpe.assets`, we keep the heavy assets using [git LFS](https://git-lfs.github.com/). Most of the assets are render pipeline-agnostic. However at some point there might be assets like mask maps which are HDRP-specific. These will be marked as such by putting them in an `HDRP` folder. The general structure of the assets folder is the same for all repositories and documented in the [last section](#asset-folders).
 
-The general structure of the assets folder is documented below.
-
-There is also `Runtime` folder which just contains an `AssetPath` class that provides easy access to assets that need to be accessed programmatically.
+There is also a `Runtime` folder which just contains an `AssetPath` class that provides easy access to assets that need to be loaded programmatically.
 
 ## [HDRP Package](https://github.com/VisualPinball/VisualPinball.Unity.Hdrp)
 
-In `vpe.hdrp`, we keep everything HDRP-specific (apart from large assets - see above). This gives us access to the HDRP API via code, and separates assets that are only compatible with this pipeline.
+In `vpe.hdrp`, we keep everything HDRP-specific (apart from large assets - see previous section). This gives us access to the HDRP API via code and separates assets that are only compatible with this pipeline.
 
 There are three folders:
 
@@ -58,8 +54,9 @@ Most of the packages above have an `Asset` folder. In Unity this is basically th
 
 Within our `Asset` folders, we use the following conventions:
 
-- `Art` - Contains artistical assets. Materials, textures, meshes, animations, sounds and so on, used during runtime.
-- `Editor` - Contains assets that are used only in the editor and are stripped at runtime.
+- `Art` - Contains artistic assets. Materials, textures, meshes, animations, sounds and so on, used during runtime.
+- `Editor` - Contains assets that are used only in the editor and are stripped at runtime. Example are editor icons or window layouts.
 - `EditorResources` - Assets that are used during runtime, but only relevant in the project scenes used during development.
-- `Resources` - Assets that are loaded during runtime (as opposed to be referenced in the scene)
-- `Settings` - Setting-related assets like HDRP config, lighting settings and whatnot
+- `Resources` - Assets that are loaded during runtime (as opposed to be referenced in the scene).
+- `Settings` - Setting-related assets like HDRP config, lighting settings and whatnot.
+- `Shaders` - Shader code or graphs.
