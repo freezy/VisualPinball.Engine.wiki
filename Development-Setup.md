@@ -21,7 +21,6 @@ The second step is to clone all the repos:
 
 ```bash
 git clone git@github.com:VisualPinball/VisualPinball.Unity.AssetLibrary.git
-git clone git@github.com:VisualPinball/VisualPinball.Unity.AssetLibrary.Hdrp.git
 git clone git@github.com:freezy/VisualPinball.Engine.git
 git clone git@github.com:VisualPinball/VisualPinball.Unity.Hdrp.git
 git clone git@github.com:VisualPinball/VisualPinball.Unity.Urp.git
