@@ -11,7 +11,7 @@ VPE consists of multiple repositories. We have split them because of two reasons
 
 Here an overview of VPE's repositories:
 
-![image](![image](https://user-images.githubusercontent.com/70426/103697881-d3b2bc80-4fa0-11eb-9fd2-cbef9c49a9d7.png))
+![image](https://user-images.githubusercontent.com/70426/103697881-d3b2bc80-4fa0-11eb-9fd2-cbef9c49a9d7.png)
 
 ## Order of Setup
 
