@@ -32,9 +32,8 @@ git clone git@github.com:VisualPinball/VisualPinball.Unity.Urp.git
 In your Unity project, add the repositories as *package from disk* in the following order:
 
 1. [VisualPinball.Unity.AssetLibrary](https://github.com/VisualPinball/VisualPinball.Unity.AssetLibrary)
-2. [VisualPinball.Unity.AssetLibrary.Hdrp](https://github.com/VisualPinball/VisualPinball.Unity.AssetLibrary.Hdrp)
-3. [VisualPinball.Engine](https://github.com/freezy/VisualPinball.Engine)
-4. [VisualPinball.Unity.Hdrp](https://github.com/VisualPinball/VisualPinball.Unity.Hdrp)
+2. [VisualPinball.Engine](https://github.com/freezy/VisualPinball.Engine)
+3. [VisualPinball.Unity.Hdrp](https://github.com/VisualPinball/VisualPinball.Unity.Hdrp)
 
 ### URP
 
@@ -43,8 +42,6 @@ When working with URP, use these repositories in this order:
 1. [VisualPinball.Unity.AssetLibrary](https://github.com/VisualPinball/VisualPinball.Unity.AssetLibrary)
 2. [VisualPinball.Engine](https://github.com/freezy/VisualPinball.Engine)
 3. [VisualPinball.Unity.Urp](https://github.com/VisualPinball/VisualPinball.Unity.Urp)
-
-*VisualPinball.Unity.AssetLibrary.Urp does not exist yet, but it will be added here when it does.*
 
 ## Releasing
 
