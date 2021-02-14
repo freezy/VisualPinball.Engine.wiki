@@ -60,3 +60,13 @@ Summary: Committing to master on any repo will automatically release itself and 
 ## Cross-Repo Features
 
 Sometimes you'll be working on features that span over multiple repositories. We recommend branching each repository to the same branch name so it's clear which branches belong together when testing the feature.
+
+## Compiler Flags
+
+There are some flags that might be useful for debugging.
+
+- `SKIP_VPE_DATA` will not write VPE-specific table data. It still will be read.
+- `WRITE_VP106` omits data not in VPX 10.6, like VPE data, as well as 10.7-specific data. However it writes deprecated data.
+- `WRITE_VP107` write deprecated data as VPX 10.7 would.
+
+In theory, `WRITE_VP106` and `WRITE_VP107` should result in identical binaries compared to what VPX produces. However, VPX contains random memory data when writing the `GameData` stream, so there are variations even if VPX writes the same file multiple times. An additional difference is that VPE will drop duplicate names in streams, while VPX allows them (for example multiple sounds with the same name).
