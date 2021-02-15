@@ -65,7 +65,6 @@ Sometimes you'll be working on features that span over multiple repositories. We
 
 There are some flags that might be useful for debugging.
 
-- `SKIP_VPE_DATA` will not write VPE-specific table data. It still will be read.
 - `WRITE_VP106` omits data not in VPX 10.6, like VPE data, as well as 10.7-specific data. However it writes deprecated data.
 - `WRITE_VP107` write deprecated data as VPX 10.7 would.
 
