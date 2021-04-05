@@ -68,4 +68,4 @@ There are some flags that might be useful for debugging.
 - `WRITE_VP106` omits data not in VPX 10.6, like VPE data, as well as 10.7-specific data. However it writes deprecated data.
 - `WRITE_VP107` write deprecated data as VPX 10.7 would.
 
-In theory, `WRITE_VP106` and `WRITE_VP107` should result in identical binaries compared to what VPX produces. However, VPX contains random memory data when writing the `GameData` stream, so there are variations even if VPX writes the same file multiple times. An additional difference is that VPE will drop duplicate names in streams, while VPX allows them (for example multiple sounds with the same name).
+In theory, `WRITE_VP106` and `WRITE_VP107` should result in identical binaries compared to what VPX produces. ~However, VPX contains random memory data when writing the `GameData` stream, so there are variations even if VPX writes the same file multiple times. An additional difference is that VPE will drop duplicate names in streams, while VPX allows them (for example multiple sounds with the same name).~ All fixed in latest VPX 10.7.
