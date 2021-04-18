@@ -40,3 +40,11 @@ Oct 12, 2020, HDRP+DXR
 
 ![](https://cdn.discordapp.com/attachments/677638736548462603/765099232851263498/unknown.png)
 ![](https://cdn.discordapp.com/attachments/677638736548462603/765412281050857565/unknown.png)
+
+## Goldorak by Rom, ported to VPX by javier1515
+
+April 18, 2021, HDRP
+
+![](https://cdn.discordapp.com/attachments/677640424323547137/833254833997086760/Goldorak_8K.jpg)
+![](https://cdn.discordapp.com/attachments/677640424323547137/833254071553097728/Goldorak_1.jpg)
+![](https://cdn.discordapp.com/attachments/677640424323547137/833254093501497354/Goldorak_2.jpg)
