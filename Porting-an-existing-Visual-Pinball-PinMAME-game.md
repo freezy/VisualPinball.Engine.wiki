@@ -8,7 +8,7 @@ This guide will show how to port an existing VPX Terminator 2: Judgement Day tab
 
 For most of the setup, we can refer to this [page](https://github.com/freezy/VisualPinball.Engine/wiki/Development-Setup). 
 
-Make sure you are using Unity 2020.3.10f or greater.
+Make sure you are using Unity 2020.3.11f or greater.
 
 ### If you __ARE NOT__ doing Visual Pinball PinMAME Development
 
@@ -51,7 +51,7 @@ Verify the plugins have been created by looking in the `Plugins/<RID>` folder:
 
 You will need to find an existing VPX Terminator 2: Judgement Day table. *(Not sharing where to find one)*
 
-Create a new `Basic Indoors (HDRP)` Scene and save the scene as `T2VPE`
+Create a new `Basic Indoors (HDRP)` Scene and save it as `T2VPE`
 
 ![image](https://user-images.githubusercontent.com/1197137/120197430-eeefc400-c1ee-11eb-8fa1-265ecb68a643.png)
 
@@ -79,17 +79,15 @@ You will need to find an existing Terminator 2 `L8` ROM.  *(Not sharing where to
 
 ![image](https://user-images.githubusercontent.com/1197137/120197457-f44d0e80-c1ee-11eb-96d4-7603edb446f5.png)
 
-## Wire It Up
-
 ### Service Manual
 
 The service manual is vital to find the connections between the table and PinMAME. Manuals are available at [IPDB](https://www.ipdb.org/machine.cgi?id=2524)
 
 ![image](https://user-images.githubusercontent.com/1197137/120198451-185d1f80-c1f0-11eb-9a6b-ea84b22036ad.jpg)
 
-### Table Script
+### Table Scripts
 
-Reviewing the table script is also important to understand how the table is set up.
+Reviewing the table script is vital to understanding how everything works.
 
 - If you are on Windows and have Visual Pinball installed, you can view the script using the `View` -> `Script` menu command.
 
@@ -104,4 +102,47 @@ vptscript "Terminator 2 - Judgment Day(Williams 1991).vpx" --save
 dos2unix "Terminator 2 - Judgment Day(Williams 1991).vbs"
 ```
 
-## More To Come
+Terminator 2: Judgement Day uses a few other scripts that are part of a Visual Pinball installation:
+
+- [core.vbs](https://github.com/vpinball/vpinball/blob/master/scripts/core.vbs)  VPinMAME driver core
+- [VPMKeys.vbs](https://github.com/vpinball/vpinball/blob/master/scripts/VPMKeys.vbs) Visual PinMAME Key Constants
+- [WPC.vbs](https://github.com/vpinball/vpinball/blob/master/scripts/WPC.vbs) WPC Constants
+
+## WIRE IT UP
+
+Now that we have everything we need, we can finally get to work!
+
+Whenever you import a table, it automatically adds a `Default Game Logic` Engine:
+
+![image](https://user-images.githubusercontent.com/1197137/120559563-4056a980-c3cf-11eb-9148-5659e86146e6.png)
+
+We need to remove this, by clicking `Remove Component` in the Table Inspector under `Default Game Logic`:
+
+![image](https://user-images.githubusercontent.com/1197137/120559724-8875cc00-c3cf-11eb-88e1-36b4453d1bea.png)
+ 
+Next Select `Add Component` to search for `PinMAME`
+
+![image](https://user-images.githubusercontent.com/1197137/120560065-1e115b80-c3d0-11eb-9daf-e8714b9c4ff8.png)
+
+In the `PinMAME` Inspector, select  `Terminator 2: Judgement Day` for `Game`, and select  `L-8` for ROM.
+
+![image](https://user-images.githubusercontent.com/1197137/120560291-75afc700-c3d0-11eb-9845-9e3d6a29ac88.png)
+ 
+The `PinMAME Game Logic Engine` can automatically populate the Switch, Coil, Wire, and Lamp managers per game. This feature is not complete, but it is a good start in getting a game configured.
+
+Select `Populate Hardware` and then click `Yes` when prompted 
+
+![image](https://user-images.githubusercontent.com/1197137/120560662-1bfbcc80-c3d1-11eb-8d61-3a6cc535b7c8.png)
+
+Once the hardware is populated, confirm that the switch and coil managers are similar to below:
+
+![image](https://user-images.githubusercontent.com/1197137/120561003-ca077680-c3d1-11eb-9988-f8b8aed46da9.png)
+
+![image](https://user-images.githubusercontent.com/1197137/120561001-c96ee000-c3d1-11eb-8314-845f6245a457.png)
+
+Next, we can add a DMD by selecting `Create Displays`. You will see a `Dot Matrix Display` game object added to the scene:
+
+![image](https://user-images.githubusercontent.com/1197137/120561306-47cb8200-c3d2-11eb-986a-7706db19dced.png)
+
+You can now save your scene.
+
