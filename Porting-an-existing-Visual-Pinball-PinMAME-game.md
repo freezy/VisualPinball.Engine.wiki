@@ -191,5 +191,14 @@ Next, in the Switch Manager, configure the Trough switches:
 
 ![image](https://user-images.githubusercontent.com/1197137/120566692-c2e66580-c3dd-11eb-864e-049d91aac2b1.png)
 
+In the Coil Manager, configure the Trough coils:
+
+```
+3, Outhole, Device, Trough, Entry
+4, Trough, Device, Trough, Exit
+```
+
+![image](https://user-images.githubusercontent.com/1197137/120568028-15755100-c3e1-11eb-8eae-f40bed3f86be.png)
+
 
 ### STAY TUNED
