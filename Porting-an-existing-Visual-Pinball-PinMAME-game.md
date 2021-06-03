@@ -146,3 +146,50 @@ Next, we can add a DMD by selecting `Create Displays`. You will see a `Dot Matri
 
 You can now save your scene.
 
+Click the Play button to make sure the ROM and DMD are configured correctly. 
+
+If this is the first time you've ever run the ROM, the DMD will cycle between `BOOKKEEPING TOTALS CLEARED` and `FACTORY SETTINGS RESTORED`. Press `7` to restart the ROM.
+
+![image](https://user-images.githubusercontent.com/1197137/120562171-e1476380-c3d3-11eb-80c0-112abd1e8d51.png)
+
+Now click the Stop button.
+
+Next we need to properly configure the Trough and the Plunger. To do this, we need to again refer to the service manual to understand how it works:
+
+![image](https://user-images.githubusercontent.com/1197137/120567297-684e0900-c3df-11eb-9c1d-7c1ba892abaa.jpeg)
+
+When the ball enters the outhole, it actives Switch 18 (Outhole). The CPU activates Coil 3 (Outhole) which kicks the ball in the trough. If all three balls are in the trough, then 
+Ball 3 activates Switch 15 (Trough Left), Ball 2 activates Switch 16 (Trough Center), and Ball 1 activates Switch 17 (Trough Right).
+
+When the player hits the Start button (Switch 13), the CPU activates Coil 4 (Trough) which moves Ball 1 into the Shooter Lane. Ball 1 then activates Switch 78 (Shooter). When the player presses the Grip Trigger (Switch 34), the CPU activates Coil 9 (Plunger) which launches the Ball 1 around the playfield. 
+
+
+In the Trough inspector, set the following:
+
+```
+Type: Two coils multiple switches
+Ball Count: 3
+Switch Count: 3
+Has Jam Switch: [ ]
+Roll Time: 300
+
+Playfield Links
+	Input Switch: Drain
+	Exit Kicker: Ball Release 
+```
+
+![image](https://user-images.githubusercontent.com/1197137/120566422-3471e400-c3dd-11eb-9ae3-18c76e022095.png)
+
+Next, in the Switch Manager, configure the Trough switches:
+
+```
+15, Trough Left, Device, Trough - Ball 3 (entry)
+16, Trough Center, Device, Trough - Ball 2
+17, Trough Right, Device, Trough - Ball 1 (eject)
+18, Outhole, Device, Trough - Entry Switch
+```
+
+![image](https://user-images.githubusercontent.com/1197137/120566692-c2e66580-c3dd-11eb-864e-049d91aac2b1.png)
+
+
+### STAY TUNED
