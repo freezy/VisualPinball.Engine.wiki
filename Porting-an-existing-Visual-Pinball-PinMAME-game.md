@@ -150,7 +150,7 @@ Click the Play button to make sure the ROM and DMD are configured correctly.
 
 If this is the first time you've ever run the ROM, the DMD will cycle between `BOOKKEEPING TOTALS CLEARED` and `FACTORY SETTINGS RESTORED`. Press `7` to restart the ROM.
 
-![image](https://user-images.githubusercontent.com/1197137/120562171-e1476380-c3d3-11eb-80c0-112abd1e8d51.png)
+![image](https://user-images.githubusercontent.com/1197137/120569084-3474e280-c3e3-11eb-859a-ca5c47a8dc84.gif)
 
 Now click the Stop button.
 
@@ -200,5 +200,12 @@ In the Coil Manager, configure the Trough coils:
 
 ![image](https://user-images.githubusercontent.com/1197137/120568028-15755100-c3e1-11eb-8eae-f40bed3f86be.png)
 
+Click the Play button. Once the game starts, add coins using the `5` key. Press `1` to start the game.
 
-### STAY TUNED
+You will notice a ball never made it to the shooter lane. If we turn off Primitive 68 (Apron), and Primitive 45 (Shooter Cover), you can see a ball move, but didn't have enough power to make it into the shooter lane:
+
+![image](https://user-images.githubusercontent.com/1197137/120570037-2fb12e00-c3e5-11eb-9512-cbac47b4cc92.gif)
+
+
+
+### MORE TO FOLLOW
