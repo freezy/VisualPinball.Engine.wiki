@@ -98,8 +98,9 @@ Reviewing the table script is vital to understanding how everything works.
 ```bash
 brew install node libvips dos2unix
 npm install --global vpx-js
-vptscript "Terminator 2 - Judgment Day(Williams 1991).vpx" --save
-dos2unix "Terminator 2 - Judgment Day(Williams 1991).vbs"
+vptscript "Terminator 2: Judgment Day (Williams 1991).vpx" --save
+dos2unix "Terminator 2: Judgment Day (Williams 1991).vbs"
+vim "Terminator 2: Judgment Day (Williams 1991).vbs" +"%s/\r/\r/g" +wq
 ```
 
 Terminator 2: Judgement Day uses a few other scripts that are part of a Visual Pinball installation:
@@ -206,6 +207,35 @@ You will notice a ball never made it to the shooter lane. If we turn off Primiti
 
 ![image](https://user-images.githubusercontent.com/1197137/120570037-2fb12e00-c3e5-11eb-9512-cbac47b4cc92.gif)
 
+To understand why this is happening, we need to see how the trough is set up. 
 
+Since we know the switches related to the trough, we can search the main tables script:
+
+ ![image](https://user-images.githubusercontent.com/1197137/120720975-fcc97180-c49a-11eb-8da4-f7a5fe7ea299.png)
+
+If we look at `InitKick` function for a `cvpmBallStack` in the [Core.vbs](https://github.com/vpinball/vpinball/blob/master/scripts/core.vbs#L1062) script, we see it defined as:
+
+```
+       Public Sub InitKick(aKicker, aDir, aForce)
+              Set mExitKicker = aKicker : mExitDir = aDir : mExitForce = aForce
+              Set mSoundKicker = aKicker
+       End Sub
+```
+
+The parameters `aDir`, and `aForce` provide a clue that they are related to direction and force.
+
+So, now we know that activating the `BallRelease` kicker will kick the ball `90` degrees with a force of `8`.
+
+If we search the table hierarchy for `BallRelease`, we see that the `Default Angle` is already `90` degrees, however the `Default Speed`  is `3`:
+
+![image](https://user-images.githubusercontent.com/1197137/120797245-c5de7480-c509-11eb-9cff-8d8bde8cd01f.png)
+
+Change this value to `8`, save, and click the Play button:
+
+![image](https://user-images.githubusercontent.com/1197137/120798591-96c90280-c50b-11eb-9f00-788a6a5df0b8.gif)
+
+Now the ball, properly goes into the shooter lane!
+
+Let's wire up the Auto Shooter.
 
 ### MORE TO FOLLOW
