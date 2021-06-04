@@ -203,13 +203,13 @@ In the Coil Manager, configure the Trough coils:
 
 Click the Play button. Once the game starts, add coins using the `5` key. Press `1` to start the game.
 
-You will notice a ball never made it to the shooter lane. If we turn off Primitive 68 (Apron), and Primitive 45 (Shooter Cover), you can see a ball move, but didn't have enough power to make it into the shooter lane:
+You will notice the ball never made it into the shooter lane. If we turn off `Primitive 68` (Apron), and `Primitive 45` (Shooter Cover), you can see the ball move, but it seems like it didn't have quite enough power to make it into the shooter lane:
 
 ![image](https://user-images.githubusercontent.com/1197137/120570037-2fb12e00-c3e5-11eb-9512-cbac47b4cc92.gif)
 
 To understand why this is happening, we need to see how the trough is set up. 
 
-Since we know the switches related to the trough, we can search the main tables script:
+Since we know the switches related to the trough, we can search the table's script. We can see that this table uses a `cpvmBallStack`:
 
  ![image](https://user-images.githubusercontent.com/1197137/120720975-fcc97180-c49a-11eb-8da4-f7a5fe7ea299.png)
 
@@ -230,11 +230,13 @@ If we search the table hierarchy for `BallRelease`, we see that the `Default Ang
 
 ![image](https://user-images.githubusercontent.com/1197137/120797245-c5de7480-c509-11eb-9cff-8d8bde8cd01f.png)
 
-Change this value to `8`, save, and click the Play button:
+Change the `Default Speed` value to `8`, save, and click the Play button:
 
 ![image](https://user-images.githubusercontent.com/1197137/120798591-96c90280-c50b-11eb-9f00-788a6a5df0b8.gif)
 
 Now the ball, properly goes into the shooter lane!
+
+You can now turn back on `Primitive 68` (Apron), and `Primitive 45` (Shooter Cover).
 
 Let's wire up the Auto Shooter.
 
