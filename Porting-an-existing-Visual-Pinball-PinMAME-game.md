@@ -1,8 +1,8 @@
-Game logic for many Visual Pinball tables is done using VBScript. A table contains a main script that references other scripts that are included with a Visual Pinball installation. The scripts all work together and connect the playfield to a game controller such as Visual PinMAME.
+Game logic for many Visual Pinball tables is done using VBScript. A table contains a script that references other scripts that are included with a Visual Pinball installation. The scripts all work together and connect the playfield to a game controller such as Visual PinMAME.
 
 Out of the box, Visual Pinball Engine can do a lot without any scripting at all! 
 
-This guide will show how to port an existing VPX Terminator 2: Judgement Day table to Visual Pinball Engine.
+This guide will show how to port an existing "Terminator 2: Judgement Day" VPX table to Visual Pinball Engine.
 
 ## Setup 
 
@@ -47,9 +47,25 @@ Verify the plugins have been created by looking in the `Plugins/<RID>` folder:
 
 ![image](https://user-images.githubusercontent.com/1197137/120197435-ef885a80-c1ee-11eb-8f61-1ea67d0a11e0.png)
 
-### Set up the table
+### Game ROM 
 
-You will need to find an existing VPX Terminator 2: Judgement Day table. *(Not sharing where to find one)*
+You will need to find an existing Terminator 2 `L8` ROM.  *(Not sharing where to find one)*
+
+- If you are on Windows, make sure you have a working install of VPinMAME. Place the ROM in the VPinMAME's `roms` folder:
+
+![image](https://user-images.githubusercontent.com/1197137/120197458-f44d0e80-c1ee-11eb-914f-37cbe48673eb.png)
+
+- If you are on MacOS or Linux, make a `.pinmame/roms` folder in your home directory and place the ROM here:
+
+![image](https://user-images.githubusercontent.com/1197137/120197457-f44d0e80-c1ee-11eb-96d4-7603edb446f5.png)
+
+### Service Manual
+
+The service manual contains switch and solenoid location information. This information is important when configuring switches in the Switch Manager, and coils in the Coil Manager. Service manuals are available at [IPDB](https://www.ipdb.org/machine.cgi?id=2524)
+
+![image](https://user-images.githubusercontent.com/1197137/120198451-185d1f80-c1f0-11eb-9a6b-ea84b22036ad.jpg)
+
+### Create a scene
 
 Create a new `Basic Indoors (HDRP)` Scene and save it as `T2VPE`
 
@@ -63,109 +79,130 @@ Select the `Plane`, and change the `Transform Y Position` to `-0.1`
 
 ![image](https://user-images.githubusercontent.com/1197137/120197464-f57e3b80-c1ee-11eb-961d-70f7f30b297e.png)
 
-Import the  VPX Terminator 2: Judgement Day table:
+### Import the table
+
+You will need to find an existing "Terminator 2: Judgement Day" VPX table. *(Not sharing where to find one)*
+
+In the `Visual Pinball` menu, select `Import VPX`, and open the "Terminator 2: Judgement Day" vpx file.
 
 ![image](https://user-images.githubusercontent.com/1197137/120197460-f4e5a500-c1ee-11eb-833e-e6fb656b7415.png)
 
-### Set up the ROM 
+### Extract the table script
 
-You will need to find an existing Terminator 2 `L8` ROM.  *(Not sharing where to find one)*
+We will need to refer to the table script when configuring the table.
 
-- If you are on Windows, make sure you have a working install of VPinMAME. Place the ROM in the VPinMAME's roms folder:
-
-![image](https://user-images.githubusercontent.com/1197137/120197458-f44d0e80-c1ee-11eb-914f-37cbe48673eb.png)
-
-- If you are on MacOS or Linux, make a `.pinmame/roms` folder in your home directory and place the ROM here:
-
-![image](https://user-images.githubusercontent.com/1197137/120197457-f44d0e80-c1ee-11eb-96d4-7603edb446f5.png)
-
-### Service Manual
-
-The service manual is vital to find the connections between the table and PinMAME. Manuals are available at [IPDB](https://www.ipdb.org/machine.cgi?id=2524)
-
-![image](https://user-images.githubusercontent.com/1197137/120198451-185d1f80-c1f0-11eb-9a6b-ea84b22036ad.jpg)
-
-### Table Scripts
-
-Reviewing the table script is vital to understanding how everything works.
-
-- If you are on Windows and have Visual Pinball installed, you can view the script using the `View` -> `Script` menu command.
+- If you are on Windows and have Visual Pinball installed, view the script using the `Script` command in the `View` menu.
 
 ![image](https://user-images.githubusercontent.com/1197137/120197455-f3b47800-c1ee-11eb-8d0a-2e0c640a5e3d.png)
  
-- If you are on MacOS or Linux, you can use the `vptscript` command line tool to extract the script. Once extracted, you can use `dos2unix` to remove the carriage returns `^M`:
+- If you are on MacOS or Linux, use the `VisualPinball.TableScript` command line tool which is part of the [VisualPinball.Tools](https://github.com/VisualPinball/VisualPinball.Tools) project. You can download it [here](https://github.com/VisualPinball/VisualPinball.Tools/releases).
+
+Extract the table script:
 
 ```bash
-brew install node libvips dos2unix
-npm install --global vpx-js
-vptscript "Terminator 2: Judgment Day (Williams 1991).vpx" --save
-dos2unix "Terminator 2: Judgment Day (Williams 1991).vbs"
-vim "Terminator 2: Judgment Day (Williams 1991).vbs" +"%s/\r/\r/g" +wq
+VisualPinball.TableScript "Terminator 2: Judgment Day (Williams 1991).vpx" .
 ```
 
-Terminator 2: Judgement Day uses a few other scripts that are part of a Visual Pinball installation:
+*Note:* If you are on MacOS and have issues running the utility, run the following:
 
-- [core.vbs](https://github.com/vpinball/vpinball/blob/master/scripts/core.vbs)  VPinMAME driver core
-- [VPMKeys.vbs](https://github.com/vpinball/vpinball/blob/master/scripts/VPMKeys.vbs) Visual PinMAME Key Constants
+```bash
+chmod +x VisualPinball.TableScript
+xattr -d com.apple.quarantine VisualPinball.TableScript
+```
+
+### Other scripts
+
+The table also uses other scripts that are part of a Visual Pinball installation:
+
+- [core.vbs](https://github.com/vpinball/vpinball/blob/master/scripts/core.vbs) VPinMAME driver core
 - [WPC.vbs](https://github.com/vpinball/vpinball/blob/master/scripts/WPC.vbs) WPC Constants
 
-## WIRE IT UP
+## LET'S START PORTING!
 
-Now that we have everything we need, we can finally get to work!
+Now that we have everything we need, let's start porting!
 
-Whenever you import a table, it automatically adds a `Default Game Logic` Engine:
+### Game Logic Engine
+
+Whenever a table is imported, a `Default Game Logic` component is automatically added:
 
 ![image](https://user-images.githubusercontent.com/1197137/120559563-4056a980-c3cf-11eb-9148-5659e86146e6.png)
 
-We need to remove this, by clicking `Remove Component` in the Table Inspector under `Default Game Logic`:
+Remove it by selecting `Remove Component` in the Table Inspector under `Default Game Logic`:
 
 ![image](https://user-images.githubusercontent.com/1197137/120559724-8875cc00-c3cf-11eb-88e1-36b4453d1bea.png)
  
-Next Select `Add Component` to search for `PinMAME`
+Add a `PinMAME Game Logic` component by selected `Add Component` and searching for `PinMAME`:
 
 ![image](https://user-images.githubusercontent.com/1197137/120560065-1e115b80-c3d0-11eb-9daf-e8714b9c4ff8.png)
 
-In the `PinMAME` Inspector, select  `Terminator 2: Judgement Day` for `Game`, and select  `L-8` for ROM.
+In the `PinMAME` Inspector, set the following values:
+
+```
+Game:  Terminator 2: Judgement Day
+ROM: L-8
+```
 
 ![image](https://user-images.githubusercontent.com/1197137/120560291-75afc700-c3d0-11eb-9845-9e3d6a29ac88.png)
  
-The `PinMAME Game Logic Engine` can automatically populate the Switch, Coil, Wire, and Lamp managers per game. This feature is not complete, but it is a good start in getting a game configured.
+The `PinMAME Game Logic` component can automatically configure switches, coils, and lamps per game. While this feature is not complete, it provides a good start in setting up the table.
 
-Select `Populate Hardware` and then click `Yes` when prompted 
+Select `Populate Hardware` and then click `Yes` when prompted:
 
 ![image](https://user-images.githubusercontent.com/1197137/120560662-1bfbcc80-c3d1-11eb-8d61-3a6cc535b7c8.png)
 
-Once the hardware is populated, confirm that the switch and coil managers are similar to below:
+Confirm that the Switch and Coil Managers have been updated:
 
 ![image](https://user-images.githubusercontent.com/1197137/120561003-ca077680-c3d1-11eb-9988-f8b8aed46da9.png)
 
 ![image](https://user-images.githubusercontent.com/1197137/120561001-c96ee000-c3d1-11eb-8314-845f6245a457.png)
 
-Next, we can add a DMD by selecting `Create Displays`. You will see a `Dot Matrix Display` game object added to the scene:
+### DMD
+
+To add a DMD (Dot Matrix Display), select `Create Displays`: 
 
 ![image](https://user-images.githubusercontent.com/1197137/120561306-47cb8200-c3d2-11eb-986a-7706db19dced.png)
 
-You can now save your scene.
+### Verify Game ROM
 
-Click the Play button to make sure the ROM and DMD are configured correctly. 
+Save the scene.
 
-If this is the first time you've ever run the ROM, the DMD will cycle between `BOOKKEEPING TOTALS CLEARED` and `FACTORY SETTINGS RESTORED`. Press `7` to restart the ROM.
+Click the Play button.
+
+If this is the first time running the ROM, the DMD will cycle between 
+
+```
+ BOOKKEEPING 
+TOTALS CLEARED
+```
+
+and 
+
+```
+FACTORY SETTINGS 
+    RESTORED
+```
+
+Press `7` to continue initializing the ROM.
 
 ![image](https://user-images.githubusercontent.com/1197137/120569084-3474e280-c3e3-11eb-859a-ca5c47a8dc84.gif)
 
-Now click the Stop button.
+Click the Stop button.
 
-Next we need to properly configure the Trough and the Plunger. To do this, we need to again refer to the service manual to understand how it works:
+### Trough
+
+Next, we need to configure the Trough. 
+
+Refer to the Service Manual to find the Switch and Solenoid locations:
 
 ![image](https://user-images.githubusercontent.com/1197137/120567297-684e0900-c3df-11eb-9c1d-7c1ba892abaa.jpeg)
 
-When the ball enters the outhole, it actives Switch 18 (Outhole). The CPU activates Coil 3 (Outhole) which kicks the ball in the trough. If all three balls are in the trough, then 
-Ball 3 activates Switch 15 (Trough Left), Ball 2 activates Switch 16 (Trough Center), and Ball 1 activates Switch 17 (Trough Right).
+When the ball enters the outhole, it actives Switch 18 (Outhole). The CPU activates Coil 3 (Outhole) which kicks the ball in the trough. If all three balls are in the trough, then Ball 3 activates Switch 15 (Trough Left), Ball 2 activates Switch 16 (Trough Center), and Ball 1 activates Switch 17 (Trough Right).
 
 When the player hits the Start button (Switch 13), the CPU activates Coil 4 (Trough) which moves Ball 1 into the Shooter Lane. Ball 1 then activates Switch 78 (Shooter). When the player presses the Grip Trigger (Switch 34), the CPU activates Coil 9 (Plunger) which launches the Ball 1 around the playfield. 
 
+In the Table Hierarchy, search for `Trough`.
 
-In the Trough inspector, set the following:
+In the Trough Inspector, set the following values:
 
 ```
 Type: Two coils multiple switches
@@ -181,7 +218,7 @@ Playfield Links
 
 ![image](https://user-images.githubusercontent.com/1197137/120566422-3471e400-c3dd-11eb-9ae3-18c76e022095.png)
 
-Next, in the Switch Manager, configure the Trough switches:
+In the Switch Manager, configure the Trough switches:
 
 ```
 15, Trough Left, Device, Trough - Ball 3 (entry)
@@ -201,19 +238,35 @@ In the Coil Manager, configure the Trough coils:
 
 ![image](https://user-images.githubusercontent.com/1197137/120568028-15755100-c3e1-11eb-8eae-f40bed3f86be.png)
 
-Click the Play button. Once the game starts, add coins using the `5` key. Press `1` to start the game.
+Save the scene.
 
-You will notice the ball never made it into the shooter lane. If we turn off `Primitive 68` (Apron), and `Primitive 45` (Shooter Cover), you can see the ball move, but it seems like it didn't have quite enough power to make it into the shooter lane:
+Click the Play button. 
+
+Once the ROM finishes initializing, press `5` to add coins. Press `1` to start the game.
+
+The ball never makes it into the shooter lane. 
+
+Click the Stop button.
+
+To see what is happening, turn off the apron `Primitive 68` and shooter cover  `Primitive 45`.
+
+Click the Play button. 
+
+Once the ROM finishes initializing, press `5` to add coins. Press `1` to start the game.
+
+Now we can see the ball move, but it doesn't have  enough power to make it into the shooter lane:
 
 ![image](https://user-images.githubusercontent.com/1197137/120570037-2fb12e00-c3e5-11eb-9512-cbac47b4cc92.gif)
 
-To understand why this is happening, we need to see how the trough is set up. 
+Click the Stop button.
 
-Since we know the switches related to the trough, we can search the table's script. We can see that this table uses a `cpvmBallStack`:
+We need to review the table script to see how the trough was set up. Search the table script for `Trough`.
+
+`bsTrough` is defined as a `cpvmBallStack` object:
 
  ![image](https://user-images.githubusercontent.com/1197137/120720975-fcc97180-c49a-11eb-8da4-f7a5fe7ea299.png)
 
-If we look at `InitKick` function for a `cvpmBallStack` in the [Core.vbs](https://github.com/vpinball/vpinball/blob/master/scripts/core.vbs#L1062) script, we see it defined as:
+In [Core.vbs](https://github.com/vpinball/vpinball/blob/master/scripts/core.vbs#L1062), find the `cvpmBallStack.InitKick` function:
 
 ```
        Public Sub InitKick(aKicker, aDir, aForce)
@@ -222,22 +275,119 @@ If we look at `InitKick` function for a `cvpmBallStack` in the [Core.vbs](https:
        End Sub
 ```
 
-The parameters `aDir`, and `aForce` provide a clue that they are related to direction and force.
+The parameter names `aDir`, and `aForce` hint they are related to direction and force.
 
-So, now we know that activating the `BallRelease` kicker will kick the ball `90` degrees with a force of `8`.
+Activating `BallRelease` will kick a ball `90` degrees with a force of `8`.
 
-If we search the table hierarchy for `BallRelease`, we see that the `Default Angle` is already `90` degrees, however the `Default Speed`  is `3`:
+If we search the Table Hierarchy for `BallRelease`, we see the following values:
+
+```
+Default Angle: 90
+Default Speed: 3
+```
 
 ![image](https://user-images.githubusercontent.com/1197137/120797245-c5de7480-c509-11eb-9cff-8d8bde8cd01f.png)
 
-Change the `Default Speed` value to `8`, save, and click the Play button:
+Update the values to:
+
+```
+Default Angle: 90
+Default Speed: 8
+```
+
+Save the scene.
+
+Click the Play button. 
+
+Once the ROM finishes initializing, press `5` to add coins. Press `1` to start the game.
 
 ![image](https://user-images.githubusercontent.com/1197137/120798591-96c90280-c50b-11eb-9f00-788a6a5df0b8.gif)
 
-Now the ball, properly goes into the shooter lane!
+The ball now enters the shooter lane!
 
-You can now turn back on `Primitive 68` (Apron), and `Primitive 45` (Shooter Cover).
+### Plunger
 
-Let's wire up the Auto Shooter.
+Next, we need to configure the Plunger. 
 
-### MORE TO FOLLOW
+From the Service Manual, we know that the table uses a solenoid, Coil 9 (Plunger), for launching the ball into the playfield. 
+
+If we search the Table Hierarchy for `Plunger`, select `Plunger1`.
+
+Notice that `Plunger1` is located on the left side of the playfield:
+
+![image](https://user-images.githubusercontent.com/1197137/120876591-98cca900-c57f-11eb-9a9b-a74b6c185ada.png)
+
+`Plunger1` must be Coil 8 (Kickback), and was __NOT__ what we were looking for. 
+
+Review the table script and search for `SolCallBack(9)`. 
+
+![image](https://user-images.githubusercontent.com/1197137/120876797-eac1fe80-c580-11eb-9f9a-ed8debee2e23.png)
+
+`SolCallBack(9)` references `bsShooter`. `bsShooter` is defined as a `cpvmBallStack` object:
+
+![image](https://user-images.githubusercontent.com/1197137/120876994-11346980-c582-11eb-97a8-ad459fc299b8.png)
+
+In [Core.vbs](https://github.com/vpinball/vpinball/blob/master/scripts/core.vbs#L1039), find the `cvpmBallStack.InitSaucer` function:
+
+```
+	Public Sub InitSaucer(aKicker, aSw, aDir, aPower)
+		InitKick aKicker, aDir, aPower : mSaucer = True
+		If aSw Then mSw(1) = aSw Else mSw(1) = aKicker.TimerInterval
+	End Sub
+```
+
+The parameter names ``aSw`, `aDir`, and `aPower` hint they are related to switch, direction, and power.
+
+ `Shooter` is connected to switch `78`. Activating `Shooter` will kick a ball `0` degrees with a power of `50`.
+
+In the Switch Manager, set switch `78` to `Shooter`:
+
+```
+78, Shooter, Playfield, Shooter
+```
+
+In the Coil Manager, set coil `09` to `Shooter`.
+
+```
+09, Plunger, Playfield, Shooter
+```
+
+Save the scene.
+
+Click the Play button. 
+
+Once the ROM finishes initializing, press `5` to add coins. Press `1` to start the game.
+
+When the ball enters the shooter lane, press `Enter` to launch the ball.
+
+![image](https://user-images.githubusercontent.com/1197137/120877495-c9631180-c584-11eb-9cb3-2c1e3464f5f1.gif)
+
+We see the ball move slightly and it appears the CPU activates Coil 9 several times.
+ 
+Click the Stop button. 
+
+If we search the Table Hierarchy for `Shooter`, we see the following values:
+
+```
+Default Angle: 90
+Default Speed: 3
+```
+ 
+ ![image](https://user-images.githubusercontent.com/1197137/120879064-c53bf180-c58e-11eb-81bc-8599b1b6e6aa.png)
+
+Update the values to:
+
+```
+Default Angle: 0
+Default Speed: 50
+```
+
+Click the Play button.
+
+Once the ROM finishes initializing, press `5` to add coins. Press `1` to start the game.
+
+When the ball enters the shooter lane, press `Enter` to launch the ball.
+
+![image](https://user-images.githubusercontent.com/1197137/120879255-1f898200-c590-11eb-99e8-15bc6f10eb85.gif)
+
+The ball now exits the shooter lane and onto the playfield!
