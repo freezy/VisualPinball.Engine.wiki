@@ -336,7 +336,7 @@ In [Core.vbs](https://github.com/vpinball/vpinball/blob/master/scripts/core.vbs#
 	End Sub
 ```
 
-The parameter names ``aSw`, `aDir`, and `aPower` hint they are related to switch, direction, and power.
+The parameter names `aSw`, `aDir`, and `aPower` hint they are related to switch, direction, and power.
 
  `Shooter` is connected to switch `78`. Activating `Shooter` will kick a ball `0` degrees with a power of `50`.
 
