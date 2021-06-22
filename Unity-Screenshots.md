@@ -48,3 +48,9 @@ April 18, 2021, HDRP
 ![](https://cdn.discordapp.com/attachments/677640424323547137/833254833997086760/Goldorak_8K.jpg)
 ![](https://cdn.discordapp.com/attachments/677640424323547137/833254071553097728/Goldorak_1.jpg)
 ![](https://cdn.discordapp.com/attachments/677640424323547137/833254093501497354/Goldorak_2.jpg)
+
+## Creature from the Black Lagoon
+
+June 19, 2021, HDRP
+
+![](https://cdn.discordapp.com/attachments/786016108087214171/855631830820192307/unknown.png)
