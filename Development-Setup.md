@@ -61,6 +61,69 @@ Summary: Committing to master on any repo will automatically release itself and 
 
 Sometimes you'll be working on features that span over multiple repositories. We recommend branching each repository to the same branch name so it's clear which branches belong together when testing the feature.
 
+## .meta Files
+
+Unity automatically creates a `.meta` file for every file and directory it indexes. It also does a somewhat decent job cleaning them up if the original file is missing. The `.meta` files are particularly important for native binaries, because they tell Unity to which platform they belong and thus avoid conflicts. 
+
+The thing is, that in the main repo there are a few native dependencies which we don't include in the repo but rather reference them through NuGet and copy them to Unity's `Plugin` folder when compiling for the first time. That means that in the repo, we have the `.meta` files for those dependencies, but not the actual files, resulting in Unity cleaning the `.meta` files for all platforms when compiling.
+
+Long story short, you'll end up with something like this very soon:
+
+<img width="740" src="https://user-images.githubusercontent.com/70426/124973397-c3e96300-e02b-11eb-9318-757e647afbb3.png" />
+
+You don't want to commit this because it will break CI and package publishing. We also can't put them into `.gitignore` because that only applies to files that *exist* and you don't want to commit (here it's the other way around - you deleted files you don't want to commit).
+
+The solution is to tell git to explicitly ignore those files. You only do that once after cloning.
+
+```cmd
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/linux-x64/FluentAssertions.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/linux-x64/JeremyAnsel.Media.WavefrontObj.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/linux-x64/NLog.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/linux-x64/NetMiniZ.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/linux-x64/NetVips.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/linux-x64/OpenMcdf.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/linux-x64/System.Buffers.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/linux-x64/VisualPinball.Resources.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/linux-x64/libminiz.so.2.1.0.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/linux-x64/libvips.so.42.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/FluentAssertions.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/JeremyAnsel.Media.WavefrontObj.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/NLog.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/NetMiniZ.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/NetVips.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/OpenMcdf.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/System.Buffers.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/VisualPinball.Resources.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/libminiz.2.1.0.dylib.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/libvips.42.dylib.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/FluentAssertions.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/JeremyAnsel.Media.WavefrontObj.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/NLog.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/NetMiniZ.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/NetVips.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/OpenMcdf.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/System.Buffers.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/VisualPinball.Resources.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/libglib-2.0-0.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/libgobject-2.0-0.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/libminiz-2.1.0.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/libvips-42.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/FluentAssertions.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/JeremyAnsel.Media.WavefrontObj.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/NLog.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/NetMiniZ.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/NetVips.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/OpenMcdf.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/System.Buffers.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/VisualPinball.Resources.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/libglib-2.0-0.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/libgobject-2.0-0.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/libminiz-2.1.0.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/libvips-42.dll.meta
+```
+
+Yeah, we know...
+
 ## Compiler Flags
 
 There are some flags that might be useful for debugging.
