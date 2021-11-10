@@ -59,4 +59,5 @@ June 19, 2021, HDRP
 
 October 2021, HDRP+DXR
 
+![](https://forum.unity.com/attachments/t2-5-jpg.941551/)
 ![](https://forum.unity.com/attachments/t2-2-jpg.941557/)
