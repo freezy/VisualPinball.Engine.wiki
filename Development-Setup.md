@@ -84,7 +84,7 @@ git update-index --assume-unchanged VisualPinball.Unity/Plugins/linux-x64/NetVip
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/linux-x64/OpenMcdf.dll.meta
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/linux-x64/System.Buffers.dll.meta
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/linux-x64/VisualPinball.Resources.dll.meta
-git update-index --assume-unchanged VisualPinball.Unity/Plugins/linux-x64/libminiz.so.2.1.0.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/linux-x64/libminiz.so.2.2.0.meta
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/linux-x64/libvips.so.42.meta
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/FluentAssertions.dll.meta
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/JeremyAnsel.Media.WavefrontObj.dll.meta
@@ -94,7 +94,7 @@ git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/NetVips.
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/OpenMcdf.dll.meta
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/System.Buffers.dll.meta
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/VisualPinball.Resources.dll.meta
-git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/libminiz.2.1.0.dylib.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/libminiz.2.2.0.dylib.meta
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-x64/libvips.42.dylib.meta
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/FluentAssertions.dll.meta
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/JeremyAnsel.Media.WavefrontObj.dll.meta
@@ -106,7 +106,7 @@ git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/System.B
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/VisualPinball.Resources.dll.meta
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/libglib-2.0-0.dll.meta
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/libgobject-2.0-0.dll.meta
-git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/libminiz-2.1.0.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/libminiz-2.2.0.dll.meta
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x86/libvips-42.dll.meta
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/FluentAssertions.dll.meta
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/JeremyAnsel.Media.WavefrontObj.dll.meta
@@ -118,8 +118,18 @@ git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/System.B
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/VisualPinball.Resources.dll.meta
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/libglib-2.0-0.dll.meta
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/libgobject-2.0-0.dll.meta
-git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/libminiz-2.1.0.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/libminiz-2.2.0.dll.meta
 git update-index --assume-unchanged VisualPinball.Unity/Plugins/win-x64/libvips-42.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-arm64/FluentAssertions.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-arm64/JeremyAnsel.Media.WavefrontObj.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-arm64/NLog.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-arm64/NetMiniZ.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-arm64/NetVips.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-arm64/OpenMcdf.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-arm64/System.Buffers.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-arm64/VisualPinball.Resources.dll.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-arm64/libminiz.2.2.0.dylib.meta
+git update-index --assume-unchanged VisualPinball.Unity/Plugins/osx-arm64/libvips.42.dylib.meta
 ```
 
 Yeah, we know...
