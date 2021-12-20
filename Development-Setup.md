@@ -24,6 +24,17 @@ git clone git@github.com:VisualPinball/VisualPinball.Unity.AssetLibrary.git
 git clone git@github.com:freezy/VisualPinball.Engine.git
 git clone git@github.com:VisualPinball/VisualPinball.Unity.Hdrp.git
 git clone git@github.com:VisualPinball/VisualPinball.Unity.Urp.git
+git clone git@github.com:VisualPinball/VisualPinball.Engine.PinMAME.git
+```
+
+The third step is to compile the projects
+
+```
+cd VisualPinball.Engine
+dotnet build -c Release
+
+cd VisualPinball.PinMAME
+dotnet build -c Release
 ```
 
 ### HDRP
