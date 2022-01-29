@@ -27,7 +27,7 @@ Through the `Player`, additional logic is bootstrapped, in this order:
 
 The API classes are initialized. This means that during the component's `Start()` event method, it's undefined whether an API is initialized.
 
-The API classes usually retrieve other API reference here. For example, that's where the `TroughApi` gets reference to its switch and coil APIs used during runtime. It's also where it subscribes to their event emitters.
+The API classes usually retrieve other API references here. For example, that's where the `TroughApi` gets reference to its switch and coil APIs used during runtime. It's also where it subscribes to their event emitters.
 
 If APIs expose additional devices that don't exist as components on the playfield like coils or switches, they are also instantiated here.
 
@@ -53,3 +53,7 @@ Registration happens in the last step for physics world objects, or in the step 
 The goal of the API classes is to gain access to game items. Should game logic once be implemented in C#, those are the interfaces that should be used to access the game items. They exist only during runtime and are made explicitly for that, which is another advantage: It eliminates any doubts which features of a class is accessible during runtime, and which only during edit time.
 
 Currently API classes are used when components interact with each other during runtime. For example, the trough API would retrieve the drain switch's API to know when a new ball goes into the trough.
+
+## Gotchas
+
+- Only `Awake()` and `Start()` are globally separated. The order of which components get awaken and started first is undefined. Unity doesn't use the  hierarchy order.
