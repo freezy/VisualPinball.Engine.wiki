@@ -25,7 +25,7 @@ Through the `Player`, additional logic is bootstrapped, in this order:
 
 ### 3.1 `IApi.OnInit()`
 
-The API classes are initialized. This means that during the component's `Start()` event method, it's undefined whether an API is initialized.
+All API classes that were instantiated and registered in `Awake()` and `Convert()` are now initialized. This means that during the component's `Start()` event method, it's undefined whether an API is initialized.
 
 The API classes usually retrieve other API references here. For example, that's where the `TroughApi` gets reference to its switch and coil APIs used during runtime. It's also where it subscribes to their event emitters.
 
