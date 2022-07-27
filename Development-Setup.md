@@ -26,7 +26,7 @@ git clone git@github.com:VisualPinball/VisualPinball.Unity.Hdrp.git
 git clone git@github.com:VisualPinball/VisualPinball.Unity.Urp.git
 git clone git@github.com:VisualPinball/VisualPinball.Engine.PinMAME.git
 ```
-if you receive authentication errors you will need to add an [ssh key to your github account.](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
+If you receive authentication errors you will need to add an [ssh key to your github account.](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
 
 The third step is to compile the projects
 
