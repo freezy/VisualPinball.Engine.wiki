@@ -47,6 +47,7 @@ In your Unity project, add the repositories as *package from disk* in the follow
 1. [VisualPinball.Unity.AssetLibrary](https://github.com/VisualPinball/VisualPinball.Unity.AssetLibrary)
 2. [VisualPinball.Engine](https://github.com/freezy/VisualPinball.Engine)
 3. [VisualPinball.Unity.Hdrp](https://github.com/VisualPinball/VisualPinball.Unity.Hdrp)
+4. [VisualPinball.Engine.PinMAME](https://github.com/VisualPinball/VisualPinball.Engine.PinMAME)
 
 ### URP
 
@@ -55,6 +56,7 @@ When working with URP, use these repositories in this order:
 1. [VisualPinball.Unity.AssetLibrary](https://github.com/VisualPinball/VisualPinball.Unity.AssetLibrary)
 2. [VisualPinball.Engine](https://github.com/freezy/VisualPinball.Engine)
 3. [VisualPinball.Unity.Urp](https://github.com/VisualPinball/VisualPinball.Unity.Urp)
+4. [VisualPinball.Engine.PinMAME](https://github.com/VisualPinball/VisualPinball.Engine.PinMAME)
 
 ## Releasing
 
