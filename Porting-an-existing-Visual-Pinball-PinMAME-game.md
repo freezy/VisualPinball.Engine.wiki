@@ -22,7 +22,7 @@ Install the following packages:
 
 Setup the VPE scoped registry:
 
-![image](https://user-images.githubusercontent.com/1197137/120197437-ef885a80-c1ee-11eb-89d6-d15f6ad29f40.png)
+![image](https://github.com/user-attachments/assets/d4684850-db36-4afc-8539-5af660724805)
 
 Clone the repositories: 
 
