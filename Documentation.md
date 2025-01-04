@@ -24,7 +24,10 @@ If you want to write a tutorial or document an undocumented feature, it's best t
 1. [Fork and clone this repository](https://docs.github.com/en/free-pro-team@latest/github/getting-started-with-github/fork-a-repo).
 2. Install [DocFX](https://dotnet.github.io/docfx/). Put it into your `PATH` environment variable
 3. In your locally cloned working directory, navigate to `VisualPinball.Unity/Documentation~`.
-4. Generate the documentation and spawn a local server by typing `docfx --serve`
+4. Generate the documentation and spawn a local server by typing `docfx build --serve`
+
+> [!NOTE]  
+> The current docfx version we're using is **2.77.0**. You probably want to use the same version, since the our template is dependent on a specific version.
 
 You can then browse the locally generated documentation at http://localhost:8080.
 
