@@ -62,3 +62,10 @@ October 2021, HDRP+DXR
 
 ![](https://github.com/user-attachments/assets/4dfc5a49-47cd-4164-a46d-570d488dba8e)
 ![](https://github.com/user-attachments/assets/557e6e15-3877-4787-8005-ef5c01eeb8eb)
+
+
+April 2025, HDRP
+
+Terminator 2 Rebuild
+
+https://www.youtube.com/playlist?list=PLw7Rk8nJxfSuhaQLBqsO-NFLBPixi_N1Y
